@@ -1,0 +1,31 @@
+# Konfigurasi Bymax Monitor
+# Letakkan file ini di folder kerja, atau di /etc/bymax-monitor/config.toml
+
+[general]
+# Interval refresh utama (detik), CPU, RAM, network, dan proses
+refresh_interval = 1
+# Interval pemeriksaan disk dan backup (detik), disarankan 30–60
+slow_interval = 30
+
+[network]
+# Nama network interface yang dipantau
+interface = "eth0"
+
+[disk]
+# Mount point utama yang ditampilkan di panel disk
+mount_point = "/"
+
+[backup]
+enabled = true
+# Direktori tempat file backup disimpan (dibaca saja, tidak pernah diubah)
+directory = "/var/backups"
+# Batas umur backup terbaru sebelum muncul status WARNING (jam)
+max_age_hours = 24
+# Pemeriksaan integritas read-only untuk .gz, .tgz, dan .tar.gz
+check_integrity = true
+
+[process]
+# Jumlah maksimal proses yang ditampilkan
+max_rows = 15
+# Urutan proses: "cpu" atau "memory"
+sort_by = "cpu"
